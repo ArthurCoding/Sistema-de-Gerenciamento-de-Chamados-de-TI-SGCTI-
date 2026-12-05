@@ -1,3 +1,4 @@
+SET NAMES utf8mb4;
 USE sgcti_db;
 
 INSERT INTO tecnico (nome, cpf, especialidade, email, telefone) VALUES

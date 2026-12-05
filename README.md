@@ -13,7 +13,7 @@ Arquitetura MVC em camadas: `model`, `dao`, `service`, `controller`. A tela (HTM
 5. Abrir http://localhost:8080
 
 A senha do MySQL nunca vai no código: é lida da variável de ambiente `DB_PASSWORD`.
-Use sempre o `database/sgcti_db.sql` deste projeto; o script original não tem as colunas/tabelas que o sistema usa.
+Use sempre o `database/sgcti_db.sql` deste projeto; o script original não tem as colunas/tabelas que o sistema usa. Se você já rodou o script antigo, execute `DROP DATABASE sgcti_db;` antes (apaga os dados), porque `CREATE TABLE IF NOT EXISTS` não altera tabelas existentes.
 
 ## Perfis
 - **Administrador:** cadastros, chamados, atribuição de técnico, edição, exclusão e relatórios.

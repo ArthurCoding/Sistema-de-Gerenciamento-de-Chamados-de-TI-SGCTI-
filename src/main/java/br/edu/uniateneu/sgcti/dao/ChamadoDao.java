@@ -72,7 +72,8 @@ public class ChamadoDao {
     }
 
     public void evento(int chamadoId, String texto) {
-        jdbc.update("INSERT INTO historico_chamado (chamado_id, descricao) VALUES (?,?)", chamadoId, texto);
+        jdbc.update("INSERT INTO historico_chamado (chamado_id, descricao) VALUES (?,?)", chamadoId,
+                texto.length() > 500 ? texto.substring(0, 497) + "..." : texto); // coluna VARCHAR(500); a solução completa fica em chamado.solucao
     }
 
     public void excluir(int id) { jdbc.update("DELETE FROM chamado WHERE id = ?", id); }
