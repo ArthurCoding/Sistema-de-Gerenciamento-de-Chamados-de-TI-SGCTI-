@@ -7,6 +7,7 @@ import br.edu.uniateneu.sgcti.model.Chamado;
 import br.edu.uniateneu.sgcti.model.Sessao;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -14,6 +15,7 @@ import java.util.List;
 
 /** Ciclo de vida do chamado e permissões por perfil (RN01 a RN06). */
 @Service
+@Transactional // chamado e histórico são gravados juntos ou nenhum (RNF10)
 public class ChamadoService {
     public static final List<String> PRIORIDADES = List.of("Baixa", "Média", "Alta");
 
@@ -45,6 +47,8 @@ public class ChamadoService {
     private void validar(Form f) {
         if (f.titulo() == null || f.titulo().trim().length() < 5)
             throw erro(HttpStatus.BAD_REQUEST, "O título precisa ter ao menos 5 caracteres.");
+        if (f.titulo().trim().length() > 200)
+            throw erro(HttpStatus.BAD_REQUEST, "O título pode ter no máximo 200 caracteres.");
         if (f.desc() == null || f.desc().trim().length() < 10)
             throw erro(HttpStatus.BAD_REQUEST, "Descreva o problema com ao menos 10 caracteres.");
         if (f.prio() == null || !PRIORIDADES.contains(f.prio()))

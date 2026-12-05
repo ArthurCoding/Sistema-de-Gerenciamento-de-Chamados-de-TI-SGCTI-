@@ -228,7 +228,7 @@ ks.map(k=>{const g=L.filter(c=>key(c)===k);return '<tr><td>'+esc(lab(k))+'</td><
 h+='<h2 style="margin-top:18px">Detalhamento</h2><div class="wrap"><table><thead><tr><th>#</th><th>Título</th><th>Solicitante</th><th>Técnico</th><th>Prioridade</th><th>Status</th><th>Abertura</th><th>Fechamento</th></tr></thead><tbody>'+
 L.map(c=>'<tr><td>'+c.id+'</td><td>'+esc(c.titulo)+'</td><td>'+esc(un(c.usr))+'</td><td>'+esc(tn(c.tec))+'</td><td>'+c.prio+'</td><td>'+c.status+'</td><td>'+fd(c.abertura)+'</td><td>'+fd(c.fechamento)+'</td></tr>').join('')+'</tbody></table></div>';return h}
 function pgRel(){const o=S.rel||{tipo:'per'};
-return '<div class="noprint"><h1>Relatórios</h1><p class="sub">Gere o relatório e exporte em PDF pela impressão do navegador (escolha “Salvar como PDF”).</p>'+
+return '<div class="noprint"><h1>Relatórios</h1><p class="sub">Gere o relatório e clique em Exportar PDF para baixar o arquivo.</p>'+
 '<div class="bar"><label>Tipo<select id="rt"><option value="per">Chamados por período</option><option value="tec"'+(o.tipo==='tec'?' selected':'')+'>Chamados por técnico</option><option value="status"'+(o.tipo==='status'?' selected':'')+'>Chamados por status</option></select></label>'+
 '<label>De<input type="date" id="rd" value="'+(o.de||'')+'"></label><label>Até<input type="date" id="ra" value="'+(o.ate||'')+'"></label>'+
 '<button class="btn" data-act="gen">Gerar relatório</button><button class="btn ghost" data-act="pdf">Exportar PDF</button></div></div><div id="relOut">'+(S.rel?relHTML(S.rel):'')+'</div>'}
